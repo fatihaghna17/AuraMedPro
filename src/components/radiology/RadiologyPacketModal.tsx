@@ -653,8 +653,17 @@ export const RadiologyPacketModal: React.FC<RadiologyPacketModalProps> = ({
                   ) : (
                     <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
                   )}
-                  {copiedPrompt ? 'Prompt AI Tersalin' : 'Salin Prompt AI Generator'}
+                  {copiedPrompt ? 'Prompt AI Tersalin' : 'Salin Prompt AI'}
                 </button>
+                <a
+                  href="/panduan_soal_radiologi.txt"
+                  download="panduan_soal_radiologi.txt"
+                  onClick={() => onToast?.('Mengunduh file prompt soal radiologi...', '📥')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold liquid-glass-subtle-interactive text-slate-700 dark:text-slate-200 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Unduh Prompt (.txt)
+                </a>
                 <button
                   type="button"
                   onClick={() => {
