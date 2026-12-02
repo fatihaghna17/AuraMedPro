@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Users, Link as LinkIcon, PlusCircle, Stethoscope, Folder, LogIn } from 'lucide-react';
+import { X, Users, Link as LinkIcon, PlusCircle, Stethoscope, Folder, LogIn, UserMinus, Crown } from 'lucide-react';
 import { RadiologyGroupSection } from '../radiology/RadiologyGroupSection';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
@@ -41,6 +41,8 @@ export const SetupGroupsTab: React.FC<SetupGroupsTabProps> = ({
   const [selectedGroup, setSelectedGroup] = useState<StudyGroup | null>(null);
   const [groupMembers, setGroupMembers] = useState<any[]>([]);
   const [activeGroupViewTab, setActiveGroupViewTab] = useState<'radiology' | 'regular'>('radiology');
+  const [kickTargetMember, setKickTargetMember] = useState<{ user_id: string; username: string } | null>(null);
+  const [kickingMember, setKickingMember] = useState(false);
 
   const isDark = theme === 'dark';
 
@@ -150,11 +152,52 @@ export const SetupGroupsTab: React.FC<SetupGroupsTabProps> = ({
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
+  const currentUsernameLower = (profileUsername || currentUser?.username || '').toLowerCase();
+  const canManageMembers = Boolean(
+    selectedGroup &&
+      currentUser?.id &&
+      (currentUser.id === selectedGroup.creator_id ||
+        currentUser.role === 'admin' ||
+        currentUser.role === 'super_admin' ||
+        currentUsernameLower === 'admin' ||
+        currentUsernameLower === 'fatih17')
+  );
+
+  const handleKickMember = async () => {
+    if (!selectedGroup || !kickTargetMember || kickingMember) return;
+    setKickingMember(true);
+    try {
+      const res = await fetch(
+        `${API_BASE}/study-groups/${encodeURIComponent(selectedGroup.id)}?member_id=${encodeURIComponent(kickTargetMember.user_id)}`,
+        {
+          method: 'DELETE',
+          credentials: 'include',
+        }
+      );
+      const json = (await res.json().catch(() => ({}))) as any;
+      if (!res.ok || !json?.success) {
+        triggerToast?.(json?.error || 'Gagal mengeluarkan anggota', '❌');
+        return;
+      }
+      setGroupMembers((prev) => prev.filter((m) => m.user_id !== kickTargetMember.user_id));
+      triggerToast?.(`${kickTargetMember.username} berhasil dikeluarkan dari grup`, '✅');
+      setKickTargetMember(null);
+    } catch (err: any) {
+      console.error(err);
+      triggerToast?.(err?.message || 'Gagal menghubungi server', '❌');
+    } finally {
+      setKickingMember(false);
+    }
+  };
+
   if (selectedGroup) {
     return (
       <div className={`animate-fade-in space-y-6 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
         <button
-          onClick={() => setSelectedGroup(null)}
+          onClick={() => {
+            setSelectedGroup(null);
+            setKickTargetMember(null);
+          }}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl liquid-glass-subtle-interactive text-xs font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer"
         >
           &larr; Kembali ke Daftar Grup
@@ -240,14 +283,50 @@ export const SetupGroupsTab: React.FC<SetupGroupsTabProps> = ({
                 <h3 className="font-bold text-base tabular-nums text-slate-900 dark:text-slate-100">Anggota ({groupMembers.length})</h3>
               </div>
               <ul className="space-y-2.5">
-                {groupMembers.map(m => (
-                  <li key={m.user_id} className="flex items-center gap-3 p-3 rounded-xl liquid-glass-subtle">
-                    <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shrink-0">
-                      {(m.username || 'U')[0].toUpperCase()}
-                    </div>
-                    <span className="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate">{m.username || 'Tanpa Nama'}</span>
-                  </li>
-                ))}
+                {groupMembers.map((m) => {
+                  const isCreator = m.user_id === selectedGroup.creator_id;
+                  const isSelf = m.user_id === currentUser?.id;
+                  const canKick = canManageMembers && !isCreator && !isSelf;
+                  const displayName = m.username || 'Tanpa Nama';
+
+                  return (
+                    <li key={m.user_id} className="flex items-center justify-between gap-2.5 p-3 rounded-xl liquid-glass-subtle">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-xs shrink-0">
+                          {displayName[0].toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate">
+                              {displayName}
+                            </span>
+                            {isSelf && (
+                              <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 shrink-0">(Anda)</span>
+                            )}
+                          </div>
+                          {isCreator && (
+                            <span className="inline-flex items-center gap-1 mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">
+                              <Crown className="w-2.5 h-2.5" /> Pembuat
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {canKick && (
+                        <button
+                          type="button"
+                          onClick={() => setKickTargetMember({ user_id: m.user_id, username: displayName })}
+                          title={`Keluarkan ${displayName} dari grup`}
+                          aria-label={`Keluarkan ${displayName} dari grup`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition active:scale-95 shrink-0 cursor-pointer"
+                        >
+                          <UserMinus className="w-3.5 h-3.5" />
+                          <span>Kick</span>
+                        </button>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -265,6 +344,66 @@ export const SetupGroupsTab: React.FC<SetupGroupsTabProps> = ({
               >
                 Buka Bank Soal Grup
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL KONFIRMASI KICK MEMBER */}
+        {kickTargetMember && (
+          <div
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-0 sm:p-4 animate-fade-in"
+            onClick={() => !kickingMember && setKickTargetMember(null)}
+          >
+            <div
+              className="w-full sm:max-w-md max-h-[90dvh] overflow-y-auto rounded-t-[28px] sm:rounded-2xl liquid-glass-card pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-0"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-center p-4 sm:p-5 border-b border-slate-200/60 dark:border-white/10">
+                <div className="flex items-center gap-2">
+                  <div className="p-1.5 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400">
+                    <UserMinus className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Keluarkan Anggota</h3>
+                </div>
+                <button
+                  type="button"
+                  disabled={kickingMember}
+                  onClick={() => setKickTargetMember(null)}
+                  className="p-1.5 rounded-lg liquid-glass-subtle-interactive text-slate-500 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-4 sm:p-6">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Apakah Anda yakin ingin mengeluarkan{' '}
+                  <span className="font-extrabold text-slate-900 dark:text-white">{kickTargetMember.username}</span>{' '}
+                  dari grup <span className="font-bold text-slate-900 dark:text-white">{selectedGroup.name}</span>?
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                  Anggota yang dikeluarkan tidak lagi dapat mengakses bank soal maupun latihan grup ini kecuali bergabung kembali menggunakan kode undangan.
+                </p>
+
+                <div className="flex justify-end gap-2.5 mt-6">
+                  <button
+                    type="button"
+                    disabled={kickingMember}
+                    onClick={() => setKickTargetMember(null)}
+                    className="px-4 py-2.5 rounded-xl text-xs font-bold liquid-glass-subtle-interactive text-slate-600 dark:text-slate-300 cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    disabled={kickingMember}
+                    onClick={handleKickMember}
+                    className="px-5 py-2.5 bg-rose-600 text-white rounded-xl text-xs font-bold shadow-md shadow-rose-600/20 hover:bg-rose-700 active:scale-95 transition disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                  >
+                    {kickingMember ? 'Mengeluarkan...' : 'Ya, Keluarkan'}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
