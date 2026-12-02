@@ -134,33 +134,40 @@ export const ABDOMEN_CHECKLIST_ITEMS: RadiologyChecklistCategory[] = [
     ]
   },
   {
-    category: 'Penilaian gambar/Detail foto',
+    category: 'Detail foto',
     items: [
-      { id: 'abd_det_tgl', label: 'Tanggal', weight: 2 },
-      { id: 'abd_det_posisi', label: 'Posisi (Supine / Erect / LLD)', weight: 4 },
-      { id: 'abd_det_proyeksi', label: 'Proyeksi (AP)', weight: 3 },
-      { id: 'abd_det_area', label: 'Keadekuatan: Area (diafragma s.d. simfisis)', weight: 4 },
-      { id: 'abd_det_eksposure', label: 'Keadekuatan: Eksposure', weight: 3 },
-      { id: 'abd_det_simetris', label: 'Keadekuatan: Simetrisitas', weight: 2 },
+      { id: 'abd_det_tgl', label: 'Tanggal', weight: 4 },
+      { id: 'abd_det_posisi', label: 'Posisi', weight: 4 },
     ]
   },
   {
-    category: 'Interpretasi foto',
+    category: 'Keadequatan gambar',
     items: [
-      { id: 'abd_inter_fatline', label: 'Preperitoneal fat line', weight: 6 },
-      { id: 'abd_inter_psoas', label: 'Psoas line & kontur ginjal', weight: 8 },
-      { id: 'abd_inter_gas', label: 'Distribusi udara usus & fecal material', weight: 10 },
-      { id: 'abd_inter_freeair', label: 'Udara bebas intraperitoneal (pneumoperitoneum/subdiafragma)', weight: 12 },
-      { id: 'abd_inter_airfluid', label: 'Distensi lumen usus / Air-fluid level (step ladder / inverted U)', weight: 10 },
-      { id: 'abd_inter_kalsifikasi', label: 'Kalsifikasi / bayangan radiopak abnormal (batu urinarius/empedu)', weight: 6 },
-      { id: 'abd_inter_tulang', label: 'Skelet / tulang (vertebra lumbalis, pelvis, sakrum)', weight: 5 },
+      { id: 'abd_adeq_area', label: 'Area (terpotong/tidak)', weight: 4 },
+      { id: 'abd_adeq_rotasi', label: 'Rotasi/simetrisitas', weight: 4 },
+      { id: 'abd_adeq_eksposure', label: 'Eksposure', weight: 4 },
     ]
   },
   {
-    category: 'Abnormalitas & Kesimpulan',
+    category: 'Penilaian gambar',
     items: [
-      { id: 'abd_abnormalitas', label: 'Abnormalitas yang didapat (sintesis temuan utama)', weight: 12 },
-      { id: 'abd_kesimpulan', label: 'Kesimpulan / Kesan radiologis & Diagnosis', weight: 13 },
+      { id: 'abd_nilai_fatline', label: 'Peritoneal fat line', weight: 5 },
+      { id: 'abd_nilai_gas', label: 'Distribusi udara usus/fekal material', weight: 5 },
+      { id: 'abd_nilai_psoas', label: 'Psoas line', weight: 5 },
+      { id: 'abd_nilai_hepar', label: 'Hepar', weight: 5 },
+      { id: 'abd_nilai_lien', label: 'Lien', weight: 5 },
+      { id: 'abd_nilai_ren', label: 'Ren', weight: 5 },
+      { id: 'abd_nilai_tulang', label: 'Tulang', weight: 5 },
+    ]
+  },
+  {
+    category: 'Abnormalitas yang didapat, adakah lesi',
+    items: [
+      { id: 'abd_abn_bsk', label: 'Batu saluran kemih', weight: 7 },
+      { id: 'abd_abn_ileus', label: 'Ileus', weight: 7 },
+      { id: 'abd_abn_kalsifikasi', label: 'Kalsifikasi lain', weight: 7 },
+      { id: 'abd_abn_ascites', label: 'Ascites', weight: 7 },
+      { id: 'abd_abn_tulang', label: 'Kelainan tulang yang dapat terlihat', weight: 7 },
     ]
   }
 ];

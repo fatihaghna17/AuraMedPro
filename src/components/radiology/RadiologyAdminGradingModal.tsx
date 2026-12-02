@@ -576,7 +576,7 @@ export const RadiologyAdminGradingModal: React.FC<RadiologyAdminGradingModalProp
                       Checklist Foto Abdomen (Kanan)
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-500/10 text-teal-500 shrink-0">
-                      BNO / 3 Posisi
+                      FK UNS
                     </span>
                   </div>
 

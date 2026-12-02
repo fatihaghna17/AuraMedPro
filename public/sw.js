@@ -1,7 +1,7 @@
 // AuraMed PRO — Service Worker
 // Handles background notifications for PWA
 
-const CACHE_NAME = 'auramed-v15';
+const CACHE_NAME = 'auramed-v16';
 
 // Install: cache essential assets
 self.addEventListener('install', (event) => {

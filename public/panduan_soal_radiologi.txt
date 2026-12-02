@@ -38,12 +38,12 @@ Tugas Anda adalah membuat paket soal latihan interpretasi radiologi berbasis ESS
 - abnormalitas: "Abnormalitas yang didapat"
 - kesimpulan: "Kesimpulan & Kesan Radiologis"
 
-#### 2. REGION ABDOMEN (Checklist Sisi Kanan):
+#### 2. REGION ABDOMEN (Checklist Sisi Kanan - Foto Polos Abdomen Skills Lab FK UNS):
 - data_demografi: ["Nama", "Tanggal lahir", "Jenis Kelamin", "No RM"]
-- detail_keadekuatan: ["Tanggal", "Posisi (Supine/Erect/LLD)", "Proyeksi", "Area (diafragma s.d. simfisis pubis, terpotong/tidak)", "Eksposure", "Simetrisitas"]
-- interpretasi_foto: ["Preperitoneal fat line", "Psoas line & kontur ginjal", "Distribusi udara usus & fekal material", "Udara bebas intraperitoneal (pneumoperitoneum)", "Distensi lumen usus / Air-fluid level", "Kalsifikasi / bayangan radiopak abnormal", "Skelet / tulang (vertebra, pelvis)"]
-- abnormalitas: "Abnormalitas yang didapat"
-- kesimpulan: "Kesimpulan & Kesan Radiologis"
+- detail_foto: ["Tanggal", "Posisi"]
+- keadequatan_gambar: ["Area (terpotong/tidak)", "Rotasi/simetrisitas", "Eksposure"]
+- penilaian_gambar: ["Peritoneal fat line", "Distribusi udara usus/fekal material", "Psoas line", "Hepar", "Lien", "Ren", "Tulang"]
+- abnormalitas_lesi: ["Batu saluran kemih", "Ileus", "Kalsifikasi lain", "Ascites", "Kelainan tulang yang dapat terlihat"]
 
 ---
 
