@@ -105,8 +105,8 @@ export const THORAX_CHECKLIST_ITEMS: RadiologyChecklistCategory[] = [
   {
     category: 'Interpretasi foto',
     items: [
-      { id: 'thx_inter_cor', label: 'Jantung dan mediastinum (pengukuran CTR)', weight: 10 },
-      { id: 'thx_inter_pulmo', label: 'Paru (corakan bronkovaskular, infiltrat/avaskular)', weight: 12 },
+      { id: 'thx_inter_cor', label: 'Jantung dan mediastinum (pengukuran CTR)', weight: 9 },
+      { id: 'thx_inter_pulmo', label: 'Paru (corakan bronkovaskular, infiltrat/avaskular)', weight: 11 },
       { id: 'thx_inter_sinus', label: 'Sinus kostofrenikus & kardiofrenikus', weight: 6 },
       { id: 'thx_inter_diafragma', label: 'Hemidiafragma (kontur & kubah)', weight: 6 },
       { id: 'thx_inter_trakhea', label: 'Trakhea (posisi lurus / deviasi)', weight: 6 },
@@ -117,8 +117,8 @@ export const THORAX_CHECKLIST_ITEMS: RadiologyChecklistCategory[] = [
   {
     category: 'Abnormalitas & Kesimpulan',
     items: [
-      { id: 'thx_abnormalitas', label: 'Abnormalitas yang didapat (sintesis temuan utama)', weight: 13 },
-      { id: 'thx_kesimpulan', label: 'Kesimpulan / Kesan radiologis & Diagnosis banding', weight: 13 },
+      { id: 'thx_abnormalitas', label: 'Abnormalitas yang didapat (sintesis temuan utama)', weight: 11 },
+      { id: 'thx_kesimpulan', label: 'Kesimpulan / Kesan radiologis & Diagnosis banding', weight: 11 },
     ]
   }
 ];

@@ -89,17 +89,19 @@ export const RadiologyAdminGradingModal: React.FC<RadiologyAdminGradingModalProp
     };
   }, []);
 
-  // Kalkulasi Skor per butir soal
+  // Kalkulasi Skor per butir soal (proporsional terhadap total bobot rubrik region terkait)
   const calculateScoreForQuestion = (qId: string, region?: string): number => {
     const qState = questionChecklists[qId];
     if (!qState) return 0;
-    let score = 0;
+    let earned = 0;
+    let maxWeight = 0;
 
     if (!region || region === 'thorax') {
       THORAX_CHECKLIST_ITEMS.forEach(cat => {
         cat.items.forEach(item => {
+          maxWeight += item.weight;
           if (qState.thorax?.[item.id]) {
-            score += item.weight;
+            earned += item.weight;
           }
         });
       });
@@ -108,14 +110,21 @@ export const RadiologyAdminGradingModal: React.FC<RadiologyAdminGradingModalProp
     if (!region || region === 'abdomen') {
       ABDOMEN_CHECKLIST_ITEMS.forEach(cat => {
         cat.items.forEach(item => {
+          maxWeight += item.weight;
           if (qState.abdomen?.[item.id]) {
-            score += item.weight;
+            earned += item.weight;
           }
         });
       });
     }
 
-    return Math.min(100, Math.round(score));
+    if (maxWeight <= 0) return 0;
+    const rawPct = Math.round((earned / maxWeight) * 100);
+    // Jika masih ada item yang belum tercentang, jangan bulatkan ke 100
+    if (earned < maxWeight) {
+      return Math.min(99, rawPct);
+    }
+    return 100;
   };
 
   // Kalkulasi Rata-rata Nilai Total Paket
